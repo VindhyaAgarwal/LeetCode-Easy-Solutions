@@ -1,9 +1,12 @@
 class Solution {
     public String replaceDigits(String s) {
-        char[] arr = s.toCharArray();
-        for (int i = 1; i < arr.length; i += 2) {
-            arr[i] = (char) (arr[i - 1] + (arr[i] - '0'));
+        int n = s.length();
+        StringBuilder sb = new StringBuilder(n);
+        sb.append(s.charAt(0));
+        for (int i = 1; i < n; i += 2) {
+            sb.append((char) (s.charAt(i - 1) + (s.charAt(i) - '0')));
+            if (i + 1 < n) sb.append(s.charAt(i + 1));
         }
-        return new String(arr);
+        return sb.toString();
     }
 }
